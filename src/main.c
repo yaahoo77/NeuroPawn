@@ -60,26 +60,42 @@ int main(void) {
     int selectedCol = -1;
     int selectedRow = -1;
     char selectedFigure;
+    int turn = 1;
+    
+    
+    
     while (!WindowShouldClose()) {
         
         Vector2 marked = GetMousePosition();
         int mouseCol = marked.x / 70;
         int mouseRow = marked.y / 70;
+
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) == true) {
-            if (selectedRow == -1) {
-                if (chessboard[mouseRow][mouseCol].piecetype != Empty) {
+                if (selectedRow == -1) {
+                    if (chessboard[mouseRow][mouseCol].piecetype != Empty && ((turn % 2 == 1 && chessboard[mouseRow][mouseCol].color == White) || (turn % 2 == 0 && chessboard[mouseRow][mouseCol].color == Black))) {
+                        selectedCol = mouseCol;
+                        selectedRow = mouseRow;
+                    }
+                }
+                else if ( mouseRow == selectedRow && mouseCol == selectedCol) {
+                    selectedCol = -1;
+                    selectedRow = -1;
+                }
+
+                else if ((chessboard[mouseRow][mouseCol].piecetype != Empty) && (chessboard[mouseRow][mouseCol].color == chessboard[selectedRow][selectedCol].color)) {
                     selectedCol = mouseCol;
                     selectedRow = mouseRow;
                 }
+                else {
+                    turn++;
+                    chessboard[mouseRow][mouseCol] = chessboard[selectedRow][selectedCol];
+                    chessboard[selectedRow][selectedCol].piecetype = Empty;
+                    selectedCol = -1;
+                    selectedRow = -1;
+                }
             }
+         
 
-            else {
-                chessboard[mouseRow][mouseCol] = chessboard[selectedRow][selectedCol];
-                chessboard[selectedRow][selectedCol].piecetype = Empty;
-                selectedCol = -1;
-                selectedRow = -1;
-            }
-        };  
 
         BeginDrawing();
 
@@ -168,4 +184,4 @@ int main(void) {
     UnloadTexture(white_rook); 
     CloseWindow();
     return 0;
-}
+}   
