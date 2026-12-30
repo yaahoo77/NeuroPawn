@@ -24,6 +24,14 @@ int main(void) {
     Texture2D white_queen  = LoadTexture("assets/pieces/white_queen.png");
     Texture2D white_rook   = LoadTexture("assets/pieces/white_rook.png");
 
+    InitAudioDevice();
+
+    Sound capture = LoadSound("assets/sounds/capture.mp3");
+    Sound castle = LoadSound("assets/sounds/castle.mp3");
+    Sound lose = LoadSound("assets/sounds/lose.mp3");
+    Sound move = LoadSound("assets/sounds/move.mp3");
+    Sound start = LoadSound("assets/sounds/start.mp3");
+
     typedef enum {
         Empty,
         Pawn,
@@ -101,20 +109,21 @@ int main(void) {
 
                             // finish this
                             case Pawn:
-                                if (chessboard[mouseRow][mouseCol].piecetype != Empty) {
-                                    if change_row == 1 && change_col == 1 {
-                                        canMove = 1;
-                                    }
-                                }
-                            // finish this
+                            //     if (chessboard[mouseRow][mouseCol].piecetype != Empty) {
+                            //         if change_row == 1 && change_col == 1 {
+                            //             canMove = 1;
+                            //         }
+                            //     }
+                            // // finish this
 
-                                else {
-                                    if (pawn_change_row == chessboard[selectedRow][selectedCol].color && change_col == 0) {
-                                        canMove = 1;
-                                    }
-                                }
+                            //     else {
+                            //         if (pawn_change_row == chessboard[selectedRow][selectedCol].color && change_col == 0) {
+                            //             canMove = 1;
+                            //         }
+                            //     }
+                            //     break;
+                                canMove = 1;
                                 break;
-
                             case Knight:
                                 if (change_row == 2 && change_col == 1 || change_row == 1 && change_col == 2) {
                                     canMove = 1;
@@ -153,6 +162,7 @@ int main(void) {
 
 
                     if (canMove == 1) {
+                        PlaySound(move); 
                         turn++;
                         chessboard[mouseRow][mouseCol] = chessboard[selectedRow][selectedCol];
                         chessboard[selectedRow][selectedCol].piecetype = Empty;
@@ -249,6 +259,13 @@ int main(void) {
     UnloadTexture(white_pawn);   
     UnloadTexture(white_queen); 
     UnloadTexture(white_rook); 
+    // Unloading the sounds
+    UnloadSound(capture);
+    UnloadSound(castle);
+    UnloadSound(lose);
+    UnloadSound(move);
+    UnloadSound(start);
+    CloseAudioDevice();
     CloseWindow();
     return 0;
 }   
