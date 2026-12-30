@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <raylib.h>
 
 int main(void) {
@@ -37,7 +38,7 @@ int main(void) {
         Black = -1
     } color;
 
-        typedef struct{
+    typedef struct {
         char piecetype;
         int color;
     } piece;
@@ -87,22 +88,88 @@ int main(void) {
                     selectedRow = mouseRow;
                 }
                 else {
-                    turn++;
-                    chessboard[mouseRow][mouseCol] = chessboard[selectedRow][selectedCol];
-                    chessboard[selectedRow][selectedCol].piecetype = Empty;
-                    selectedCol = -1;
-                    selectedRow = -1;
+
+                    int change_row = abs(selectedRow - mouseRow);
+                    int change_col = abs(selectedCol - mouseCol);
+                    int pawn_change_row = selectedRow - mouseRow;
+                    int canMove = 0;
+
+                    
+                    switch (chessboard[selectedRow][selectedCol].piecetype) {
+
+
+
+                            // finish this
+                            case Pawn:
+                                if (chessboard[mouseRow][mouseCol].piecetype != Empty) {
+                                    if change_row == 1 && change_col == 1 {
+                                        canMove = 1;
+                                    }
+                                }
+                            // finish this
+
+                                else {
+                                    if (pawn_change_row == chessboard[selectedRow][selectedCol].color && change_col == 0) {
+                                        canMove = 1;
+                                    }
+                                }
+                                break;
+
+                            case Knight:
+                                if (change_row == 2 && change_col == 1 || change_row == 1 && change_col == 2) {
+                                    canMove = 1;
+                                }
+                                break;
+
+                            case Bishop: 
+                                if (change_row == change_col) {
+                                    canMove = 1;
+                                }
+                                break;
+
+                            case Rook:
+                                if (change_row == 0 || change_col == 0) {
+                                    canMove = 1;
+                                }
+                                break;
+
+                            case King:
+                                if (change_col <= 1 && change_row <= 1) {
+                                    canMove = 1;
+                                }
+                                break;
+                            case Queen:
+                                if (change_row == change_col || change_row == 0 || change_col == 0)
+                                    canMove = 1;
+                                break;
+                                
+
+                            default:
+                            break;  
+                    }
+
+
+
+
+
+                    if (canMove == 1) {
+                        turn++;
+                        chessboard[mouseRow][mouseCol] = chessboard[selectedRow][selectedCol];
+                        chessboard[selectedRow][selectedCol].piecetype = Empty;
+                        selectedCol = -1;
+                        selectedRow = -1;
+                        canMove = 0;
+                    }
                 }
             }
          
 
 
         BeginDrawing();
-
                     for (int row = 0; row < 8; row++) {
 
                         for (int col = 0; col < 8; col++) {
-                            if ((row + col) % 2 == 0) 
+                            if ((row + col) % 2 == 0)   
                             {
                                 DrawRectangle(col * 70, row * 70, 70, 70, light);
                             } 
